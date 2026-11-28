@@ -34,3 +34,34 @@ print("Shape after:", df.shape)
 df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].mean())
 
 print(df.isnull().sum())
+
+
+# Exercise 4:
+
+# order_date: turn text into dates. Bad dates (like "TBD") become NaT.
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+print("Dates that became NaT:", df["order_date"].isnull().sum())
+
+# unit_price: remove "$" and "," then convert to float.
+df["unit_price"] = df["unit_price"].str.replace("$", "")
+df["unit_price"] = df["unit_price"].str.replace(",", "")
+df["unit_price"] = df["unit_price"].astype(float)
+
+# quantity_sold: convert to whole numbers.
+df["quantity_sold"] = df["quantity_sold"].astype(int)
+
+# revenue: the new column for Lab 15 charts.
+df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
+
+print(df.dtypes)
+
+
+# Exercise 5: 
+
+print("Duplicate rows:", df.duplicated().sum())
+
+df = df.drop_duplicates()
+
+print("Shape after removing duplicates:", df.shape)
+
+
